@@ -87,7 +87,7 @@ public class PlayerMovement : MonoBehaviour
         Debug.Log("TurnForwards() Called");
         //if (isTurnedAround == true)
         {
-            //rb.rotation = Quaternion.RotateTowards(rb.rotation, rb.rotation, 360);
+            rb.MoveRotation(Quaternion.Euler(0f, 0f, 0f));
             isTurnedAround = false;
             Debug.Log("Turned forwards");
         }
@@ -98,8 +98,7 @@ public class PlayerMovement : MonoBehaviour
         Debug.Log("TurnBackwards() Called");
         //if (isTurnedAround == false)
         {
-            rb.rotation = Quaternion.RotateTowards(rb.rotation, new Quaternion(0,180,0,0), 360);
-            //rb.rotation = new Quaternion(0,180,0,0);
+            rb.MoveRotation(Quaternion.Euler(0f, 180f, 0f));
             isTurnedAround = true;
             Debug.Log("Turned backwards");
         }
