@@ -13,10 +13,10 @@
 *.log
 
 # UnitEye
-/[Aa]sets/CSVLogs/
+/[Aa]ssets/[Cc][Ss][Vv][Ll]ogs/
 
 # MacOS System Files
-*.DS_Store
+*.[Dd][Ss]_[Ss]tore
 
 # MemoryCaptures can get excessive in size.
 # They also could contain extremely sensitive data
