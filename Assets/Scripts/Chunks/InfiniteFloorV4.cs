@@ -1,6 +1,5 @@
 
 using UnityEngine;
-using System.Collections.Generic;
 
 public class InfiniteFloorV4 : MonoBehaviour
 {
@@ -8,6 +7,7 @@ public class InfiniteFloorV4 : MonoBehaviour
 
     public GameObject chunkPrefab;
     public Transform player;
+    [SerializeField] Transform chunkParent;
     public float chunkLength = 10f;
     public int chunksOnScreen = 10;
 
@@ -48,7 +48,7 @@ public class InfiniteFloorV4 : MonoBehaviour
     GameObject SpawnChunk()
     {
         // Makes a copy of the hallway prefab at the current spawn position. 
-        GameObject chunk = Instantiate(chunkPrefab, new Vector3(0f, 0f, spawnZ), chunkPrefab.transform.rotation, this.transform);
+        GameObject chunk = Instantiate(chunkPrefab, new Vector3(0f, 1.7f, spawnZ), chunkPrefab.transform.rotation, chunkParent);
 
         // Moves the next spawn position forward by one chunk length.
         spawnZ += chunkLength;

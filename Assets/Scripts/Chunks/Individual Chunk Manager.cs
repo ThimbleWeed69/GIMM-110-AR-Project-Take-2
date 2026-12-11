@@ -3,14 +3,14 @@ using UnityEngine;
 
 public class IndividualChunkManager : MonoBehaviour
 {
-    int idNumber;
+    public int idNumber;
 
     void Awake()
     {
         
     }
 
-    protected void Initialize(int chunkIdNumber)
+    public void Initialize(int chunkIdNumber)
     {
         idNumber = chunkIdNumber;
     }
