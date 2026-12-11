@@ -8,12 +8,11 @@ public class MonsterKill : MonoBehaviour
 
     // Class Variables
     [SerializeField] PlayerMovement player;
-    CapsuleCollider monsterBody;
+
 
     void Start()
     {
-        // Sets the monsterBody to the object's CapsuleCollider
-        monsterBody = this.GetComponent<CapsuleCollider>();
+
     }
 
     void Update()
@@ -26,7 +25,7 @@ public class MonsterKill : MonoBehaviour
     void OnTriggerEnter(Collider collider){
 
         // If the collided object has PlayerMovement, it loads the scene
-        if(collider.gameObject.GetComponent<PlayerMovement>() != null){
+        if(collider.gameObject.GetComponent<PlayerMovement>() != null && isAttacking){
             SceneManager.LoadScene("GameOver");
         }
     }
