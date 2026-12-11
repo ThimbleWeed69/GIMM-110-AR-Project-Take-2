@@ -537,6 +537,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: UnitEyeUsingHomulerMediapipe
       objectReference: {fileID: 0}
+    - target: {fileID: 3541683212425647063, guid: 24a5d1cccb5291249a020c0f69815cf6, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7170499054878513874, guid: 24a5d1cccb5291249a020c0f69815cf6, type: 3}
       propertyPath: _name
       value: MacBook Air Camera
@@ -574,6 +578,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8076264650888145063, guid: 24a5d1cccb5291249a020c0f69815cf6, type: 3}
+      propertyPath: visualizeAOI
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8076264650888145063, guid: 24a5d1cccb5291249a020c0f69815cf6, type: 3}
       propertyPath: _calibrations
       value: 0
       objectReference: {fileID: 0}
@@ -591,7 +599,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8817224278118811634, guid: 24a5d1cccb5291249a020c0f69815cf6, type: 3}
       propertyPath: _smoothGazeLandmarks
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8817224278118811634, guid: 24a5d1cccb5291249a020c0f69815cf6, type: 3}
       propertyPath: _multiFaceLandmarksAnnotationController
