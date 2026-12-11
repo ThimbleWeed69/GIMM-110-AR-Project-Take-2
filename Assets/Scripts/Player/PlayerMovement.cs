@@ -2,6 +2,7 @@ using UnityEngine;
 using UnitEye;
 using UnityEngine.InputSystem;
 using System.Collections;
+using UnityEngine.Experimental.GlobalIllumination;
 
 [RequireComponent(typeof(Rigidbody))]
 
@@ -9,6 +10,7 @@ public class PlayerMovement : MonoBehaviour
 {
     //Variables
     [SerializeField] float moveSpeed = 5f;
+    [SerializeField] GameObject flashlight;
 
     //Movement variables
     bool isMoving = false;
@@ -18,7 +20,11 @@ public class PlayerMovement : MonoBehaviour
     public bool isTurnedAround { get; private set; } = false;
     public bool isTurning { get; private set; } = false;
 
-    [SerializeField] float turnAroundDuration = 0.4f;
+    [SerializeField] float turnAroundDuration = 0.3f;
+
+    //Flashlight raising variables
+    [SerializeField] float flashlightRaiseDuration = 0.1f;
+    [SerializeField] float flashlightLowerDuration = 0.2f;
 
     //Allocations
     Rigidbody rb;
@@ -78,6 +84,8 @@ public class PlayerMovement : MonoBehaviour
     //Turning direction toggle
     void TurnAround()
     {
+        if (isTurning) return;
+
         if (!isTurnedAround)
         {
             Debug.Log("Attempting to turn backwards");
@@ -88,6 +96,7 @@ public class PlayerMovement : MonoBehaviour
             Debug.Log("Attempting to turn forwards");
             if (!isTurning) StartCoroutine(TurnAround(1));
         }
+        StartCoroutine(LowerFlashLight());
     }
 
     //Turn a specific direction
@@ -109,7 +118,7 @@ public class PlayerMovement : MonoBehaviour
             else if (direction == 0 && !isTurnedAround)
             {
                 isTurnedAround = true;
-                targetRotation = Quaternion.Euler(0,180,0);
+                targetRotation = Quaternion.Euler(0,179.9f,0);
                 Debug.Log("Player is turning backwards");
             }
 
@@ -143,7 +152,52 @@ public class PlayerMovement : MonoBehaviour
 
             isTurning = false;
             rb.MoveRotation(targetRotation);
+
+            if (!isTurnedAround)
+            {
+            StartCoroutine(RaiseFlashLight());    
+            }
         }
     }
+    #endregion
+    #region Flashlight Raising
+
+    IEnumerator RaiseFlashLight()
+    {
+        Quaternion targetRotation = Quaternion.Euler(0,0,0);
+        Quaternion startRotation = flashlight.transform.rotation;
+
+        float duration = flashlightRaiseDuration;
+        float timeElapsed = 0;
+
+        while (timeElapsed < duration)
+        {
+            float t = timeElapsed / duration;
+
+            flashlight.transform.rotation = Quaternion.Slerp(startRotation, targetRotation, t);
+
+            timeElapsed += Time.fixedDeltaTime;
+            yield return new WaitForFixedUpdate();
+        }
+    }
+    IEnumerator LowerFlashLight()
+    {
+        Quaternion targetRotation = Quaternion.Euler(90,179.9f,0);
+        Quaternion startRotation = flashlight.transform.rotation;
+
+        float duration = flashlightLowerDuration;
+        float timeElapsed = 0;
+
+        while (timeElapsed < duration)
+        {
+            float t = timeElapsed / duration;
+
+            flashlight.transform.rotation = Quaternion.Slerp(startRotation, targetRotation, t);
+
+            timeElapsed += Time.fixedDeltaTime;
+            yield return new WaitForFixedUpdate();
+        }
+    }
+
     #endregion
 }
