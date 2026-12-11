@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnitEye;
-using JetBrains.Annotations;
 using UnityEngine.InputSystem;
-using UnityEditor.Rendering;
+using System.Collections;
+using UnityEngine.Experimental.GlobalIllumination;
 
 [RequireComponent(typeof(Rigidbody))]
 
@@ -10,14 +10,21 @@ public class PlayerMovement : MonoBehaviour
 {
     //Variables
     [SerializeField] float moveSpeed = 5f;
+    [SerializeField] GameObject flashlight;
 
     //Movement variables
     bool isMoving = false;
     int movementRegisterDeadzone = 0;
 
     //Turning around variables
-    bool isTurnedAround = false;
-    bool isTurning = false;
+    public bool isTurnedAround { get; private set; } = false;
+    public bool isTurning { get; private set; } = false;
+
+    [SerializeField] float turnAroundDuration = 0.3f;
+
+    //Flashlight raising variables
+    [SerializeField] float flashlightRaiseDuration = 0.1f;
+    [SerializeField] float flashlightLowerDuration = 0.2f;
 
     //Allocations
     Rigidbody rb;
@@ -27,6 +34,7 @@ public class PlayerMovement : MonoBehaviour
         rb = GetComponent<Rigidbody>();
     }
 
+    #region Movement
     // Update is called once per frame
     void Update()
     {
@@ -36,19 +44,19 @@ public class PlayerMovement : MonoBehaviour
             if (UnitEyeAPI.IsBlinking())
             {
                 //have a small buffer before the game registers that the player is moving forward to avoid jolting forward when the player blinks
-                movementRegisterDeadzone++;
-                if (movementRegisterDeadzone >= 4) MoveForward();
-            }
-            //Manual override to move forwards
-            else if (Keyboard.current.bKey.isPressed)
-            {
-                MoveForward();
+                //movementRegisterDeadzone++;
+                /*if (movementRegisterDeadzone >= 4)*/ MoveForward();
             }
             else
             {
-                isMoving = false;
-                movementRegisterDeadzone = 0;
+                //movementRegisterDeadzone = 0;
             }
+            //Manual override to move forwards
+            if (Keyboard.current.bKey.isPressed)
+            {
+                MoveForward();
+            }
+            else if (!Keyboard.current.bKey.isPressed && !UnitEyeAPI.IsBlinking()) isMoving = false;
 
             //Turn around
             if (Keyboard.current.spaceKey.wasPressedThisFrame)
@@ -62,45 +70,134 @@ public class PlayerMovement : MonoBehaviour
     //Moving the player forward
     void MoveForward()
     {
-        TurnForwards();
-
-        isMoving = true;
-        rb.linearVelocity = Vector3.forward * moveSpeed;
-        Debug.Log("The player is moving" + rb.position);
-    }
-
-    //Turning around code
-    void TurnAround()
-    {
         if (!isTurnedAround)
         {
-            TurnBackwards();
+            isMoving = true;
+            rb.linearVelocity = Vector3.forward * moveSpeed;
+            Debug.Log("The player is moving" + rb.position);
+        }
+    }
+
+    #endregion
+    #region Turning Around
+
+    //Turning direction toggle
+    void TurnAround()
+    {
+        if (isTurning) return;
+
+        if (!isTurnedAround)
+        {
+            Debug.Log("Attempting to turn backwards");
+            if (!isTurning) StartCoroutine(TurnAround(0));
         }
         else
         {
-            TurnForwards();
+            Debug.Log("Attempting to turn forwards");
+            if (!isTurning) StartCoroutine(TurnAround(1));
+        }
+        StartCoroutine(LowerFlashLight());
+    }
+
+    //Turn a specific direction
+    IEnumerator TurnAround(int direction)
+    {
+        if (!isTurning)
+        {
+            Quaternion targetRotation = Quaternion.Euler(90,90,90);
+
+            //Turn forwards
+            if (direction == 1 && isTurnedAround)
+            {
+                isTurnedAround = false;
+                targetRotation = Quaternion.Euler(0,0,0);
+                Debug.Log("Player is turning forwards");
+            }
+
+            //Turn backwards
+            else if (direction == 0 && !isTurnedAround)
+            {
+                isTurnedAround = true;
+                targetRotation = Quaternion.Euler(0,179.9f,0);
+                Debug.Log("Player is turning backwards");
+            }
+
+            //Catch invalid entries
+            else if (direction != 0 && direction != 1)
+            {
+                Debug.LogError("Invalid turn direction given; expected 0 or 1 and recieved " + direction);
+                yield break;
+            }
+            else
+            {
+                yield break;
+            }
+
+            //Make it so the player rotate in the middle of a rotation
+            isTurning = true;
+            Quaternion startRotation = rb.rotation;
+
+            float duration = turnAroundDuration;
+            float timeElapsed = 0;
+
+            while (timeElapsed < duration)
+            {
+                float t = timeElapsed / duration;
+
+                rb.MoveRotation(Quaternion.Slerp(startRotation, targetRotation, t));
+
+                timeElapsed += Time.fixedDeltaTime;
+                yield return new WaitForFixedUpdate();
+            }
+
+            isTurning = false;
+            rb.MoveRotation(targetRotation);
+
+            if (!isTurnedAround)
+            {
+            StartCoroutine(RaiseFlashLight());    
+            }
+        }
+    }
+    #endregion
+    #region Flashlight Raising
+
+    IEnumerator RaiseFlashLight()
+    {
+        Quaternion targetRotation = Quaternion.Euler(0,0,0);
+        Quaternion startRotation = flashlight.transform.rotation;
+
+        float duration = flashlightRaiseDuration;
+        float timeElapsed = 0;
+
+        while (timeElapsed < duration)
+        {
+            float t = timeElapsed / duration;
+
+            flashlight.transform.rotation = Quaternion.Slerp(startRotation, targetRotation, t);
+
+            timeElapsed += Time.fixedDeltaTime;
+            yield return new WaitForFixedUpdate();
+        }
+    }
+    IEnumerator LowerFlashLight()
+    {
+        Quaternion targetRotation = Quaternion.Euler(90,179.9f,0);
+        Quaternion startRotation = flashlight.transform.rotation;
+
+        float duration = flashlightLowerDuration;
+        float timeElapsed = 0;
+
+        while (timeElapsed < duration)
+        {
+            float t = timeElapsed / duration;
+
+            flashlight.transform.rotation = Quaternion.Slerp(startRotation, targetRotation, t);
+
+            timeElapsed += Time.fixedDeltaTime;
+            yield return new WaitForFixedUpdate();
         }
     }
 
-    void TurnForwards()
-    {
-        Debug.Log("TurnForwards() Called");
-        //if (isTurnedAround == true)
-        {
-            rb.MoveRotation(Quaternion.Euler(0f, 0f, 0f));
-            isTurnedAround = false;
-            Debug.Log("Turned forwards");
-        }
-    }
-
-    void TurnBackwards()
-    {
-        Debug.Log("TurnBackwards() Called");
-        //if (isTurnedAround == false)
-        {
-            rb.MoveRotation(Quaternion.Euler(0f, 180f, 0f));
-            isTurnedAround = true;
-            Debug.Log("Turned backwards");
-        }
-    }
+    #endregion
 }
