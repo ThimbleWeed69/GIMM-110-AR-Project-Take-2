@@ -29,9 +29,14 @@ public class PlayerMovement : MonoBehaviour
     //Allocations
     Rigidbody rb;
 
+    //Audio Variables
+    AudioSource audioSource;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
+
+        audioSource = GetComponent<AudioSource>();
     }
 
     #region Movement
@@ -64,6 +69,9 @@ public class PlayerMovement : MonoBehaviour
                 Debug.Log("Space key Pressed");
                 TurnAround();
             }
+
+            AudioCheck();
+
         }
     }
 
@@ -75,6 +83,7 @@ public class PlayerMovement : MonoBehaviour
             isMoving = true;
             rb.linearVelocity = Vector3.forward * moveSpeed;
             Debug.Log("The player is moving" + rb.position);
+
         }
     }
 
@@ -199,5 +208,16 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    #endregion
+    #region Audio Controls
+    private void AudioCheck(){
+
+        //If it's moving it plays the sound. Otherwise, it stops it
+        if(isMoving){
+            //If the Walking SFX isn't on, it turns it on
+            if(!audioSource.isPlaying) audioSource.Play();
+        } else audioSource.Stop();
+        
+    }
     #endregion
 }
