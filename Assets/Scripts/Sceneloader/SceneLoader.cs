@@ -4,9 +4,12 @@ using UnityEngine.SceneManagement;
 
 public class SceneLoader : MonoBehaviour
 {
-    public void LoadFirstLevel()
+    [Header("Scene Settings")]
+    public string sceneToLoad;
+
+    public void LoadScene()
     {
-        SceneManager.LoadScene("SampleScene");
+        SceneManager.LoadScene(sceneToLoad);
     }
 
     public void QuitGame()
