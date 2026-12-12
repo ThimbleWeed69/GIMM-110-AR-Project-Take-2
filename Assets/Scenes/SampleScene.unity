@@ -1266,6 +1266,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1402773999037076985, guid: 7596ba0c79100da4e835af0e0a1ad7a1, type: 3}
+      propertyPath: speed
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 1402773999037076985, guid: 7596ba0c79100da4e835af0e0a1ad7a1, type: 3}
       propertyPath: player
       value: 
       objectReference: {fileID: 1337300720}
@@ -1451,6 +1455,14 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1337300720}
+    - target: {fileID: 8554899357719005728, guid: a74f2e4c985ac5c49833af8a61a6bbf0, type: 3}
+      propertyPath: deathTimerTime
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8554899357719005728, guid: a74f2e4c985ac5c49833af8a61a6bbf0, type: 3}
+      propertyPath: stareDownDisappearTime
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 8896139888823974748, guid: a74f2e4c985ac5c49833af8a61a6bbf0, type: 3}
       propertyPath: player
       value: 
