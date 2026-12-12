@@ -82,7 +82,7 @@ public class PlayerMovement : MonoBehaviour
         {
             isMoving = true;
             rb.linearVelocity = Vector3.forward * moveSpeed;
-            Debug.Log("The player is moving" + rb.position);
+            //Debug.Log("The player is moving" + rb.position);
 
         }
     }

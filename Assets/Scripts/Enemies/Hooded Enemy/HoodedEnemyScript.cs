@@ -17,7 +17,8 @@ public class HoodedEnemyScript : MonoBehaviour
     MonsterKill abilityToKill;
 
     // Sound Variables
-    private AudioSource audioSource;
+    [SerializeField] AudioSource audioSource;
+    [SerializeField] AudioSource exitSource;
 
     //Coroutine Variables
     [SerializeField] float deathTimerTime;
@@ -33,30 +34,29 @@ public class HoodedEnemyScript : MonoBehaviour
         //Sets abilityToKill to the object's MonsterKill
         abilityToKill = GetComponent<MonsterKill>();
 
-        audioSource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        Debug.Log("Updating");
+        //Debug.Log("Updating");
         // If the player eyes are open and facing the monster and the monster's in front of the player, set attacking to true.
         isAttacking = ((player.transform.position.z < this.transform.position.z)  && (UnitEyeAPI.IsBlinking() || player.isTurnedAround));
         if(isAttacking) Attack();
         
         // Otherwise set the animation to idle and start the timer to remove the enemy
         else { 
-        Debug.Log("Trying to start Staredown");
+            //Debug.Log("Trying to start Staredown");
         
-        if(StareDownCoroutine == null) StareDownCoroutine = StartCoroutine(StareDown());
-        else Debug.Log("StareDownCoroutine: " + StareDownCoroutine);
+            if(StareDownCoroutine == null) StareDownCoroutine = StartCoroutine(StareDown());
+            //Debug.Log("StareDownCoroutine: " + StareDownCoroutine);
         }
     
         //Check if audio should be played
         AudioCheck();
 
         // NOTE: DELETE THIS!!!
-        Debug.Log("Attacking" + isAttacking);
+        //Debug.Log("Attacking" + isAttacking);
 
         //The monster's update does not process as quickly as the player's. Therefore, we've moved it here so it always moves last.
         LateUpdate();
@@ -136,7 +136,10 @@ public class HoodedEnemyScript : MonoBehaviour
 
         // If you wait longer, the enemy goes away
         yield return new WaitForSeconds(stareDownDisappearTime);
-        this.transform.position = this.transform.position - new Vector3(0, 0, distanceFromPlayer * 12);
+        // Play the exit track
+        exitSource.Play();
+
+        gameObject.SetActive(false);
     }
     #endregion
 
