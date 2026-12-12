@@ -32,22 +32,17 @@ public class ZombieScript : MonoBehaviour
         if(isAttacking) Attack();
         
         // Otherwise set the animation to idle
-        else {animator.SetBool("ZombieIsAttacking", false);
-        
-        // Deactivate the Collision Detection
-        abilityToKill.isAttacking = false;
-        }
+        else animator.SetBool("ZombieIsAttacking", false);
 
+        // Set the killing potential to the attacking variable
+        abilityToKill.isAttacking = isAttacking;
+    
         //Check if audio should be played
         AudioCheck();
-
 
     }
 
     void Attack(){
-
-        // Activate the Collision Detection.
-        abilityToKill.isAttacking = true;
 
         // Move the monster closer to the player.
         this.transform.position = this.transform.position - new Vector3(0, 0, speed * Time.deltaTime);

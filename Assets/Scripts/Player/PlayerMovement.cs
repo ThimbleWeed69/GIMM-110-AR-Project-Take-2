@@ -9,7 +9,7 @@ using UnityEngine.Experimental.GlobalIllumination;
 public class PlayerMovement : MonoBehaviour
 {
     //Variables
-    [SerializeField] float moveSpeed = 5f;
+    public float moveSpeed {get; private set;} = 5f;
     [SerializeField] GameObject flashlight;
 
     //Movement variables

@@ -17,7 +17,7 @@ public class MonsterKill : MonoBehaviour
 
     void Update()
     {  
-
+        //Debug.Log(isAttacking);
     }   
 
 
