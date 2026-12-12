@@ -504,7 +504,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 4ee7322a37ed1ad498d34a9db0fbbc05, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -972,7 +972,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 325547adf1c63d048890223d30b823c3, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -1126,6 +1126,14 @@ PrefabInstance:
       propertyPath: flashlight
       value: 
       objectReference: {fileID: 848282385}
+    - target: {fileID: -8681696021394071967, guid: ac706994ea1b847189c1f3a771406eb9, type: 3}
+      propertyPath: metalFloor
+      value: 
+      objectReference: {fileID: 8300000, guid: b3b3d98274559524691c96210d407e6d, type: 3}
+    - target: {fileID: -8681696021394071967, guid: ac706994ea1b847189c1f3a771406eb9, type: 3}
+      propertyPath: bloodyFloor
+      value: 
+      objectReference: {fileID: 8300000, guid: 866b12c3498c7494db5c6c23d4a9661f, type: 3}
     - target: {fileID: -8681696021394071967, guid: ac706994ea1b847189c1f3a771406eb9, type: 3}
       propertyPath: turnAroundDuration
       value: 0.3
@@ -1637,6 +1645,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chunk
       objectReference: {fileID: 0}
+    - target: {fileID: 8256861298464050004, guid: 3c33d5a50f2c0f44f90bcfcda79078b1, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
     - target: {fileID: 8605588956478106035, guid: 3c33d5a50f2c0f44f90bcfcda79078b1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1756,7 +1768,7 @@ PrefabInstance:
       objectReference: {fileID: 1881354116}
     - target: {fileID: 8554899357719005728, guid: a74f2e4c985ac5c49833af8a61a6bbf0, type: 3}
       propertyPath: deathTimerTime
-      value: 4
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 8554899357719005728, guid: a74f2e4c985ac5c49833af8a61a6bbf0, type: 3}
       propertyPath: stareDownDisappearTime
