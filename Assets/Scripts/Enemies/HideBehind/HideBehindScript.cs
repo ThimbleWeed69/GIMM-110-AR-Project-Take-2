@@ -6,7 +6,8 @@ public class HideBehindScript : MonoBehaviour
 {
     //Variables
     private bool isAttacking;
-    [SerializeField] float speed;
+    [SerializeField] float baseSpeed;
+    private float speed;
 
 
     // Class Variables
@@ -29,7 +30,8 @@ public class HideBehindScript : MonoBehaviour
     {
         // If the player is turned around with eyes open, the monster retreats. Otherwise, it moves forward
         isAttacking = !player.isTurnedAround || (UnitEyeAPI.IsBlinking());
-        speed = isAttacking ? Math.Abs(speed) : -Math.Abs(speed);
+        // Monster retreating is faster than approaching
+        speed = isAttacking ? Math.Abs(baseSpeed) : -Math.Abs(baseSpeed)*2;
 
         // Set the killing potential to the attacking variable
         abilityToKill.isAttacking = isAttacking;

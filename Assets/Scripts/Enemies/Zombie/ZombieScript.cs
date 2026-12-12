@@ -14,14 +14,14 @@ public class ZombieScript : MonoBehaviour
     MonsterKill abilityToKill;
 
     // Sound Variables
-    private AudioSource audioSource;
+    [SerializeField] AudioSource audioSource;
+    [SerializeField] AudioSource exitSource;
 
     void Start()
     {
         //Sets abilityToKill to the object's MonsterKill
         abilityToKill = GetComponent<MonsterKill>();
 
-        audioSource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -32,7 +32,11 @@ public class ZombieScript : MonoBehaviour
         if(isAttacking) Attack();
         
         // Otherwise set the animation to idle
-        else animator.SetBool("ZombieIsAttacking", false);
+        else {
+            animator.SetBool("ZombieIsAttacking", false);
+            // Remove the zombie if it's behind the player
+            CheckGone();
+        }
 
         // Set the killing potential to the attacking variable
         abilityToKill.isAttacking = isAttacking;
@@ -40,6 +44,16 @@ public class ZombieScript : MonoBehaviour
         //Check if audio should be played
         AudioCheck();
 
+    }
+
+    // Checks if the monster is gone, and makes him disappear
+    void CheckGone(){
+        if(this.transform.position.z < player.transform.position.z) {
+            //Play the exit sound
+            exitSource.Play();
+            //disappear
+            gameObject.SetActive(false);
+        }
     }
 
     void Attack(){
