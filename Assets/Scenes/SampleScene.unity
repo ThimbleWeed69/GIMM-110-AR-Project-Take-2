@@ -279,7 +279,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d94096b2b4a5e478d821c7286c0ca738, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InfiniteFloorV4
-  chunkPrefab: {fileID: 6900354742492514444, guid: 3c33d5a50f2c0f44f90bcfcda79078b1, type: 3}
+  chunkPrefab:
+  - {fileID: 6900354742492514444, guid: 3c33d5a50f2c0f44f90bcfcda79078b1, type: 3}
+  - {fileID: 6436519452318662234, guid: c0a10e299a2772d408761f5cb7b016b0, type: 3}
+  - {fileID: 3499144488989059842, guid: fa4c7dca76af86b40851477676b5f440, type: 3}
   player: {fileID: 696790420}
   chunkParent: {fileID: 937247612}
   chunkLength: 20
