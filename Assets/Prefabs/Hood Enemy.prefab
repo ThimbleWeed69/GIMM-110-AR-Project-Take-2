@@ -126,6 +126,8 @@ MonoBehaviour:
   hoodedEnemyMoveSpeed: 5.5
   player: {fileID: 0}
   animator: {fileID: 312383595728540543}
+  audioSource: {fileID: 0}
+  exitSource: {fileID: 0}
   deathTimerTime: 4
   stareDownTime: 0.5
   stareDownDisappearTime: 4
@@ -239,6 +241,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonsterKill
   isAttacking: 0
+  id: {fileID: 888214154664840559}
   player: {fileID: 0}
 --- !u!1 &3485894662815401036
 GameObject:

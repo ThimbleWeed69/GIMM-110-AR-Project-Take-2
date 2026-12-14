@@ -1,4 +1,4 @@
-
+ 
 using UnityEngine;
 
 public class InfiniteFloorV4 : MonoBehaviour
@@ -19,6 +19,8 @@ public class InfiniteFloorV4 : MonoBehaviour
     void Start()
     {
         activeChunks = new GameObject[chunksOnScreen];
+
+        Debug.Log(chunkPrefab);
 
         // Starts spawning hallway pieces behind and in front of the player.
         spawnZ = player.position.z - ((chunksOnScreen - 1) * chunkLength / 2f); // This helps put the player in the middle of the hallway.

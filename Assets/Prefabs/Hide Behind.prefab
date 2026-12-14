@@ -122,6 +122,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonsterKill
   isAttacking: 0
+  id: {fileID: 5561097754903037386}
   player: {fileID: 0}
 --- !u!114 &1402773999037076985
 MonoBehaviour:
@@ -135,7 +136,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05a2b1d2634e43b4abe7fe1ebfbb6893, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HideBehindScript
-  speed: 6
+  baseSpeed: 0
   player: {fileID: 0}
 --- !u!82 &3179534657508804240
 AudioSource:
