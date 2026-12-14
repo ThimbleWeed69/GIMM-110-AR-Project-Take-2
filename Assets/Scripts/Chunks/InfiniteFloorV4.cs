@@ -5,15 +5,12 @@ public class InfiniteFloorV4 : MonoBehaviour
 {
     private int lastChunk = 0; // Keeps track of which chunk should be replaced next.
 
-    public GameObject chunkPrefab;
-    public GameObject[] floorPrefabs; 
+    public GameObject[] chunkPrefab;
 
     public Transform player;
     [SerializeField] Transform chunkParent; //There will be number of floors in inspector put as many as needed
     public float chunkLength = 10f; //You will need to drag default floor inside too
     public int chunksOnScreen = 10;
-
-    public float floorYOffset = -1.7f;
 
     private GameObject[] activeChunks;
 
@@ -51,23 +48,15 @@ public class InfiniteFloorV4 : MonoBehaviour
 
     GameObject SpawnChunk()
     {
-        // Makes a copy of the hallway prefab at the current spawn position. 
-        GameObject chunk = Instantiate(chunkPrefab, new Vector3(0f, 1.7f, spawnZ), chunkPrefab.transform.rotation, chunkParent);
+        // Randomly chooses a hallway prefab from the array.
+        int randomChunk = Random.Range(0, chunkPrefab.Length);
+
+        // Creates the selected hallway chunk.
+        GameObject chunk = Instantiate(chunkPrefab[randomChunk], new Vector3(0f, 1.7f, spawnZ), chunkPrefab[randomChunk].transform.rotation, chunkParent);
 
         // Moves the next spawn position forward by one chunk length.
         spawnZ += chunkLength;
 
-        if (floorPrefabs.Length > 0)
-        {
-            int randomIndex = Random.Range(0, floorPrefabs.Length);
-            GameObject selectedFloor = floorPrefabs[randomIndex];
-
-            // Spawns at the chunk's X and Z, adjusted by floorYOffset, and sets 'chunk.transform' as parent
-            Vector3 floorPosition = new Vector3(0f, 1.7f + floorYOffset, spawnZ);
-            Instantiate(selectedFloor, floorPosition, selectedFloor.transform.rotation, chunk.transform);
-        }
-
-        // Sends the new hallway piece back to where it was requested.
         return chunk;
     }
 
