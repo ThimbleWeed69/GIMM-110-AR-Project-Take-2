@@ -5,16 +5,17 @@ public class InfiniteFloorV4 : MonoBehaviour
 {
     private int lastChunk = 0; // Keeps track of which chunk should be replaced next.
 
-    public GameObject chunkPrefab;
+    public GameObject[] chunkPrefab;
+
     public Transform player;
-    [SerializeField] Transform chunkParent;
-    public float chunkLength = 10f;
+    [SerializeField] Transform chunkParent; //There will be number of floors in inspector put as many as needed
+    public float chunkLength = 10f; //You will need to drag default floor inside too
     public int chunksOnScreen = 10;
 
     private GameObject[] activeChunks;
 
     private float spawnZ; // Keeps track of where the next hallway piece will spawn.
-    private float nextRecycleZ; // Keeps track of when the next chunk should be replaced. chatgpt's
+    private float nextRecycleZ; // Keeps track of when the next chunk should be replaced.
 
     void Start()
     {
@@ -47,13 +48,15 @@ public class InfiniteFloorV4 : MonoBehaviour
 
     GameObject SpawnChunk()
     {
-        // Makes a copy of the hallway prefab at the current spawn position. 
-        GameObject chunk = Instantiate(chunkPrefab, new Vector3(0f, 1.7f, spawnZ), chunkPrefab.transform.rotation, chunkParent);
+        // Randomly chooses a hallway prefab from the array.
+        int randomChunk = Random.Range(0, chunkPrefab.Length);
+
+        // Creates the selected hallway chunk.
+        GameObject chunk = Instantiate(chunkPrefab[randomChunk], new Vector3(0f, 1.7f, spawnZ), chunkPrefab[randomChunk].transform.rotation, chunkParent);
 
         // Moves the next spawn position forward by one chunk length.
         spawnZ += chunkLength;
 
-        // Sends the new hallway piece back to where it was requested.
         return chunk;
     }
 
