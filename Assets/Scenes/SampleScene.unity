@@ -1565,7 +1565,7 @@ PrefabInstance:
       objectReference: {fileID: 1337300720}
     - target: {fileID: 1402773999037076985, guid: 7596ba0c79100da4e835af0e0a1ad7a1, type: 3}
       propertyPath: baseSpeed
-      value: 3
+      value: 3.9
       objectReference: {fileID: 0}
     - target: {fileID: 2655541291651042609, guid: 7596ba0c79100da4e835af0e0a1ad7a1, type: 3}
       propertyPath: m_LocalScale.x
