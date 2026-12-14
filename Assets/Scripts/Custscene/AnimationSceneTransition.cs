@@ -13,7 +13,7 @@ public class AnimationSceneTransition : MonoBehaviour
 
     private IEnumerator WaitForVideo(){
         yield return new WaitForSeconds(18f);
-        SceneManager.LoadScene(0);
+        SceneManager.LoadScene(1);
     }
 }
 
