@@ -31,6 +31,9 @@ public class PlayerMovement : MonoBehaviour
 
     //Audio Variables
     AudioSource audioSource;
+    [SerializeField] AudioClip metalFloor;
+    [SerializeField] AudioClip bloodyFloor;
+    bool onBlood;
 
     void Awake()
     {
@@ -218,6 +221,12 @@ public class PlayerMovement : MonoBehaviour
             if(!audioSource.isPlaying) audioSource.Play();
         } else audioSource.Stop();
         
+    }
+
+    private void OnCollisionEnter(Collision collision){
+        // Sets the walking sound to whatever type of floor you're touching
+        if(collision.gameObject.CompareTag("Blood")) audioSource.clip = bloodyFloor;
+        else audioSource.clip = metalFloor;
     }
     #endregion
 }

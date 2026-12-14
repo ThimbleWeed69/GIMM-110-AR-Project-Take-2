@@ -242,7 +242,7 @@ GameObject:
   - component: {fileID: 2885828224117768204}
   m_Layer: 0
   m_Name: Bloody Chunk B
-  m_TagString: Untagged
+  m_TagString: Blood
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
