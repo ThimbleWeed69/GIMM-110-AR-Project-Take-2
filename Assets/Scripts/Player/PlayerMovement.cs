@@ -33,6 +33,8 @@ public class PlayerMovement : MonoBehaviour
     AudioSource audioSource;
     [SerializeField] AudioClip metalFloor;
     [SerializeField] AudioClip bloodyFloor;
+    [SerializeField] AudioClip TurningBack;
+    [SerializeField] AudioClip TurningForward;
     bool onBlood;
 
     void Awake()
@@ -179,6 +181,8 @@ public class PlayerMovement : MonoBehaviour
         Quaternion targetRotation = Quaternion.Euler(0,0,0);
         Quaternion startRotation = flashlight.transform.rotation;
 
+        TurnAroundAudio();
+
         float duration = flashlightRaiseDuration;
         float timeElapsed = 0;
 
@@ -225,8 +229,21 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision){
         // Sets the walking sound to whatever type of floor you're touching
-        if(collision.gameObject.CompareTag("Blood")) audioSource.clip = bloodyFloor;
-        else audioSource.clip = metalFloor;
+        if(isMoving){
+            if(collision.gameObject.CompareTag("Blood")) audioSource.clip = bloodyFloor;
+            else audioSource.clip = metalFloor;
+        }
+        
+    }
+
+    private void TurnAroundAudio(){
+
+        //Stops the audio playing and replaces it with
+        // the audio for turning around.
+        audioSource.Stop();
+        if(!isTurnedAround){
+            audioSource.PlayOneShot(TurningBack);
+        } else audioSource.PlayOneShot(TurningForward);
     }
     #endregion
 }

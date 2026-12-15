@@ -13,6 +13,7 @@ public class HideBehindScript : MonoBehaviour
     // Class Variables
     [SerializeField] PlayerMovement player;
     MonsterKill abilityToKill;
+    SpriteRenderer sprite;
 
     // Sound Variables
     private AudioSource audioSource;
@@ -23,6 +24,8 @@ public class HideBehindScript : MonoBehaviour
         abilityToKill = GetComponent<MonsterKill>();
 
         audioSource = GetComponent<AudioSource>();
+
+        sprite = GetComponentInChildren<SpriteRenderer>();
     }
 
     // Update is called once per frame
@@ -41,6 +44,10 @@ public class HideBehindScript : MonoBehaviour
 
         //Check if audio should be played
         AudioCheck();
+
+        //Make the monster invisible if it's too far away
+        // The 10 at the end is how far the enemy has to be to be invisible
+        sprite.enabled = (player.transform.position.z - this.transform.position.z < 10);
 
     }
 
