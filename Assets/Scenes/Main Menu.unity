@@ -1277,14 +1277,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 1, b: 0.9314995, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -8984064482574945076, guid: a176cfd31d686254bbfcb273a5e04531, type: 3}
+  m_Sprite: {fileID: -2986818500251847579, guid: e37c265a2b3ff7440ab5c0973e01ddc7, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
