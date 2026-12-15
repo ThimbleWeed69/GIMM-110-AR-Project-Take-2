@@ -296,6 +296,15 @@ MonoBehaviour:
   breath0: {fileID: 8300000, guid: 168715ccee464764fbf81994354865b3, type: 3}
   breath1: {fileID: 8300000, guid: 601d7c838b87ded4e9ff948f704ad651, type: 3}
   breath2: {fileID: 8300000, guid: 4636e12c53bf25e488f4a580aa5dd359, type: 3}
+  m_EditorClassIdentifier: Assembly-CSharp::InfiniteFloorV4
+  chunkPrefab:
+  - {fileID: 6900354742492514444, guid: 3c33d5a50f2c0f44f90bcfcda79078b1, type: 3}
+  - {fileID: 6436519452318662234, guid: c0a10e299a2772d408761f5cb7b016b0, type: 3}
+  - {fileID: 3499144488989059842, guid: fa4c7dca76af86b40851477676b5f440, type: 3}
+  player: {fileID: 696790420}
+  chunkParent: {fileID: 937247612}
+  chunkLength: 20
+  chunksOnScreen: 10
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -1793,6 +1802,22 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1337300720}
+    - target: {fileID: 1402773999037076985, guid: 7596ba0c79100da4e835af0e0a1ad7a1, type: 3}
+      propertyPath: baseSpeed
+      value: 3.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2655541291651042609, guid: 7596ba0c79100da4e835af0e0a1ad7a1, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.32372487
+      objectReference: {fileID: 0}
+    - target: {fileID: 2655541291651042609, guid: 7596ba0c79100da4e835af0e0a1ad7a1, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.32372487
+      objectReference: {fileID: 0}
+    - target: {fileID: 2655541291651042609, guid: 7596ba0c79100da4e835af0e0a1ad7a1, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.32372487
+      objectReference: {fileID: 0}
     - target: {fileID: 4204697715760715625, guid: 7596ba0c79100da4e835af0e0a1ad7a1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.02946
