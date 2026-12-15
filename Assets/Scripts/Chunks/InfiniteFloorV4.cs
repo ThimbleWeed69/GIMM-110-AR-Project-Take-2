@@ -1,4 +1,6 @@
 
+using System;
+using MathNet.Numerics.Optimization;
 using UnityEngine;
 
 public class InfiniteFloorV4 : MonoBehaviour
@@ -8,13 +10,22 @@ public class InfiniteFloorV4 : MonoBehaviour
     public GameObject chunkPrefab;
     public Transform player;
     [SerializeField] Transform chunkParent;
-    public float chunkLength = 10f;
+    [SerializeField] GameObject[] enemyPrefabs;
+    public float chunkLength { get; private set; } = 10f;
     public int chunksOnScreen = 10;
 
     private GameObject[] activeChunks;
 
     private float spawnZ; // Keeps track of where the next hallway piece will spawn.
     private float nextRecycleZ; // Keeps track of when the next chunk should be replaced. chatgpt's
+
+    //Enemy spawning variables
+    private float baseEnemySpawnChancePercent = 20;
+    private float enemySpawnChanceMultiplier = 1.07f;
+    private int chunksSinceSpawnedEnemy = 0;
+    private int lastSpawnedEnemyTerritory = 0;
+    private int rollingChunkIdNumber = 0;
+    private int startingGrace = 3;
 
     void Start()
     {
@@ -50,8 +61,31 @@ public class InfiniteFloorV4 : MonoBehaviour
         // Makes a copy of the hallway prefab at the current spawn position. 
         GameObject chunk = Instantiate(chunkPrefab, new Vector3(0f, 1.7f, spawnZ), chunkPrefab.transform.rotation, chunkParent);
 
+        IndividualChunkManager chunkScript = chunk.GetComponent<IndividualChunkManager>();
+
         // Moves the next spawn position forward by one chunk length.
         spawnZ += chunkLength;
+
+        //Enemy Spawning logic
+        chunksSinceSpawnedEnemy++;
+        startingGrace--;
+        
+    if (chunksSinceSpawnedEnemy > lastSpawnedEnemyTerritory && startingGrace <= 0)
+        {
+            if (EnemyAttemptsToSpawn())
+            {
+                System.Random rand = new System.Random();
+                int rng = rand.Next(0, enemyPrefabs.Length - 1);
+                GameObject chosenEnemy = enemyPrefabs[rng];
+
+                chunkScript.SpawnEnemy(chosenEnemy);
+
+                chunksSinceSpawnedEnemy = 0;
+            }
+        }
+
+        rollingChunkIdNumber++;
+        chunkScript.Initialize(rollingChunkIdNumber);
 
         // Sends the new hallway piece back to where it was requested.
         return chunk;
@@ -72,5 +106,18 @@ public class InfiniteFloorV4 : MonoBehaviour
         {
             lastChunk = 0;
         }
+    }
+
+    void SpawnEnemy(GameObject chunk)
+    {
+        
+    }
+
+    bool EnemyAttemptsToSpawn()
+    {
+        System.Random rand = new System.Random();
+        int rng = rand.Next(1,100);
+
+        return rng < Math.Pow(baseEnemySpawnChancePercent, (Math.Pow(enemySpawnChanceMultiplier, chunksSinceSpawnedEnemy)));
     }
 }

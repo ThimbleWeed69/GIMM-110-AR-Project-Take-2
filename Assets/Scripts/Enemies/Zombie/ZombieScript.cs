@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnitEye;
 
-public class ZombieScript : MonoBehaviour
+public class ZombieScript : EnemyClass
 {
     //Variables
     private bool isAttacking;
@@ -9,10 +9,24 @@ public class ZombieScript : MonoBehaviour
 
 
     // Class Variables
-    [SerializeField] PlayerMovement player;
     [SerializeField] Animator animator;
     MonsterKill abilityToKill;
 
+<<<<<<< Updated upstream
+=======
+    // Sound Variables
+    [SerializeField] AudioSource audioSource;
+    [SerializeField] AudioSource exitSource;
+
+    //Change a variable shared across all enemies
+    protected override void Awake()
+    {
+        base.Awake();
+
+        territory = 0;
+    }
+
+>>>>>>> Stashed changes
     void Start()
     {
         //Sets abilityToKill to the object's MonsterKill

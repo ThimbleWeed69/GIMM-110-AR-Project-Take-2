@@ -14,7 +14,7 @@ public class PlayerMovement : MonoBehaviour
 
     //Movement variables
     bool isMoving = false;
-    int movementRegisterDeadzone = 0;
+    int movementRegisterDeadzone = 2;
 
     //Turning around variables
     public bool isTurnedAround { get; private set; } = false;
@@ -44,12 +44,12 @@ public class PlayerMovement : MonoBehaviour
             if (UnitEyeAPI.IsBlinking())
             {
                 //have a small buffer before the game registers that the player is moving forward to avoid jolting forward when the player blinks
-                //movementRegisterDeadzone++;
-                /*if (movementRegisterDeadzone >= 4)*/ MoveForward();
+                movementRegisterDeadzone++;
+                if (movementRegisterDeadzone >= 4) MoveForward();
             }
             else
             {
-                //movementRegisterDeadzone = 0;
+                movementRegisterDeadzone = 0;
             }
             //Manual override to move forwards
             if (Keyboard.current.bKey.isPressed)
