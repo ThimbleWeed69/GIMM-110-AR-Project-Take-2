@@ -12,8 +12,7 @@ public class ZombieScript : EnemyClass
     [SerializeField] Animator animator;
     MonsterKill abilityToKill;
 
-<<<<<<< Updated upstream
-=======
+
     // Sound Variables
     [SerializeField] AudioSource audioSource;
     [SerializeField] AudioSource exitSource;
@@ -26,7 +25,6 @@ public class ZombieScript : EnemyClass
         territory = 0;
     }
 
->>>>>>> Stashed changes
     void Start()
     {
         //Sets abilityToKill to the object's MonsterKill
