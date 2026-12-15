@@ -126,9 +126,11 @@ MonoBehaviour:
   hoodedEnemyMoveSpeed: 5.5
   player: {fileID: 0}
   animator: {fileID: 312383595728540543}
-  deathTimerTime: 4
+  audioSource: {fileID: 5392069368826760989}
+  exitSource: {fileID: 0}
+  deathTimerTime: 10
   stareDownTime: 0.5
-  stareDownDisappearTime: 4
+  stareDownDisappearTime: 2
 --- !u!82 &5392069368826760989
 AudioSource:
   m_ObjectHideFlags: 0
@@ -138,7 +140,7 @@ AudioSource:
   m_GameObject: {fileID: 888214154664840559}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 7516140874550998162, guid: ff830c82ce4f862438b9efeea267d6b8, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 760970e764cbc7f4481c25677bdab0c6, type: 3}
   m_PlayOnAwake: 1
@@ -239,6 +241,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonsterKill
   isAttacking: 0
+  id: {fileID: 888214154664840559}
   player: {fileID: 0}
 --- !u!1 &3485894662815401036
 GameObject:
