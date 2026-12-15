@@ -136,7 +136,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05a2b1d2634e43b4abe7fe1ebfbb6893, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HideBehindScript
-  baseSpeed: 0
+  baseSpeed: 3
   player: {fileID: 0}
 --- !u!82 &3179534657508804240
 AudioSource:
@@ -147,11 +147,11 @@ AudioSource:
   m_GameObject: {fileID: 5561097754903037386}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 7516140874550998162, guid: ff830c82ce4f862438b9efeea267d6b8, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 1789cd0eb37d02846a464c49de53d845, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.555
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -262,7 +262,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -0.02946, y: 0.34103006, z: 0.5}
-  m_LocalScale: {x: 0.27875, y: 0.27875, z: 0.27875}
+  m_LocalScale: {x: 0.32372487, y: 0.32372487, z: 0.32372487}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4204697715760715625}
