@@ -122,10 +122,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieScript
   speed: 4
-  player: {fileID: 0}
+  player: {fileID: -8681696021394071967, guid: ac706994ea1b847189c1f3a771406eb9, type: 3}
   animator: {fileID: 1551031517748947550}
   audioSource: {fileID: 225621236180941962}
-  exitSource: {fileID: 0}
+  exitSource: {fileID: 3446246215412569562, guid: 8a8510e8b16312b469886b56dbdfcfc5, type: 3}
 --- !u!114 &1704013588557674605
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -140,8 +140,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MonsterKill
   isAttacking: 0
   id: {fileID: 5275473588339725331}
-  player: {fileID: 0}
-  DeathCanvas: {fileID: 0}
+  player: {fileID: -8681696021394071967, guid: ac706994ea1b847189c1f3a771406eb9, type: 3}
+  DeathCanvas: {fileID: 8109783354794712680, guid: f284b628895afa042a4af87b789e7402, type: 3}
 --- !u!82 &225621236180941962
 AudioSource:
   m_ObjectHideFlags: 0
@@ -151,7 +151,7 @@ AudioSource:
   m_GameObject: {fileID: 5275473588339725331}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 7516140874550998162, guid: ff830c82ce4f862438b9efeea267d6b8, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: e5a7f30275add1a4091a66d708bdf1fa, type: 3}
   m_PlayOnAwake: 0
