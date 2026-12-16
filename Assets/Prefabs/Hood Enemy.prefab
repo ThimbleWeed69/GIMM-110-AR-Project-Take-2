@@ -124,10 +124,10 @@ MonoBehaviour:
   distanceFromPlayer: 4
   LeftandRightPosition: 1
   hoodedEnemyMoveSpeed: 5.5
-  player: {fileID: 0}
+  player: {fileID: -8681696021394071967, guid: ac706994ea1b847189c1f3a771406eb9, type: 3}
   animator: {fileID: 312383595728540543}
   audioSource: {fileID: 5392069368826760989}
-  exitSource: {fileID: 0}
+  exitSource: {fileID: 3956564999185143787, guid: aacfd58c0ba80914ba9b0b8e70f4c957, type: 3}
   deathTimerTime: 10
   stareDownTime: 0.5
   stareDownDisappearTime: 2
@@ -242,8 +242,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MonsterKill
   isAttacking: 0
   id: {fileID: 888214154664840559}
-  player: {fileID: 0}
-  DeathCanvas: {fileID: 0}
+  player: {fileID: -8681696021394071967, guid: ac706994ea1b847189c1f3a771406eb9, type: 3}
+  DeathCanvas: {fileID: 8109783354794712680, guid: f284b628895afa042a4af87b789e7402, type: 3}
 --- !u!1 &3485894662815401036
 GameObject:
   m_ObjectHideFlags: 0

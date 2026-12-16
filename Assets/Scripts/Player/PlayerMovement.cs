@@ -3,6 +3,7 @@ using UnitEye;
 using UnityEngine.InputSystem;
 using System.Collections;
 using UnityEngine.Experimental.GlobalIllumination;
+using System;
 
 [RequireComponent(typeof(Rigidbody))]
 
@@ -11,6 +12,11 @@ public class PlayerMovement : MonoBehaviour
     //Variables
     public float moveSpeed {get; private set;} = 5f;
     [SerializeField] GameObject flashlight;
+
+    [SerializeField] GameObject ZombiePrefab;
+    [SerializeField] GameObject HoodPrefab;
+
+    GameObject[] prefabs;
 
     //Movement variables
     bool isMoving = false;
@@ -42,6 +48,8 @@ public class PlayerMovement : MonoBehaviour
         rb = GetComponent<Rigidbody>();
 
         audioSource = GetComponent<AudioSource>();
+
+        prefabs = new GameObject[] {ZombiePrefab, HoodPrefab};
     }
 
     #region Movement
@@ -238,6 +246,11 @@ public class PlayerMovement : MonoBehaviour
                 Debug.Log("Touched Metal");
                 audioSource.clip = metalFloor;}
         }
+        int choose = UnityEngine.Random.Range(0, prefabs.Length);
+
+
+        GameObject newEnemy = Instantiate(prefabs[choose]);
+        newEnemy.transform.position = new Vector3(this.transform.position.x,this.transform.position.y,this.transform.position.z + 8);
         
     }
 
