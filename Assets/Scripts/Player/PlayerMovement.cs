@@ -9,7 +9,7 @@ using UnityEngine.Experimental.GlobalIllumination;
 public class PlayerMovement : MonoBehaviour
 {
     //Variables
-    [SerializeField] float moveSpeed = 5f;
+    public float moveSpeed {get; private set;} = 5f;
     [SerializeField] GameObject flashlight;
 
     //Movement variables
@@ -29,9 +29,19 @@ public class PlayerMovement : MonoBehaviour
     //Allocations
     Rigidbody rb;
 
+    //Audio Variables
+    AudioSource audioSource;
+    [SerializeField] AudioClip metalFloor;
+    [SerializeField] AudioClip bloodyFloor;
+    [SerializeField] AudioClip TurningBack;
+    [SerializeField] AudioClip TurningForward;
+    bool onBlood;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
+
+        audioSource = GetComponent<AudioSource>();
     }
 
     #region Movement
@@ -64,6 +74,9 @@ public class PlayerMovement : MonoBehaviour
                 Debug.Log("Space key Pressed");
                 TurnAround();
             }
+
+            AudioCheck();
+
         }
     }
 
@@ -74,7 +87,8 @@ public class PlayerMovement : MonoBehaviour
         {
             isMoving = true;
             rb.linearVelocity = Vector3.forward * moveSpeed;
-            Debug.Log("The player is moving" + rb.position);
+            //Debug.Log("The player is moving" + rb.position);
+
         }
     }
 
@@ -167,6 +181,8 @@ public class PlayerMovement : MonoBehaviour
         Quaternion targetRotation = Quaternion.Euler(0,0,0);
         Quaternion startRotation = flashlight.transform.rotation;
 
+        //TurnAroundAudio();
+
         float duration = flashlightRaiseDuration;
         float timeElapsed = 0;
 
@@ -199,5 +215,40 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    #endregion
+    #region Audio Controls
+    private void AudioCheck(){
+
+        //If it's moving it plays the sound. Otherwise, it stops it
+        if(isMoving){
+            //If the Walking SFX isn't on, it turns it on
+            if(!audioSource.isPlaying) audioSource.Play();
+        } else audioSource.Stop();
+        
+    }
+
+    private void OnCollisionEnter(Collision collision){
+        // Sets the walking sound to whatever type of floor you're touching
+        Debug.Log("Touched something");
+        if(isMoving){
+            if(collision.gameObject.CompareTag("Blood")) {
+                Debug.Log("Touched Blood");
+                audioSource.clip = bloodyFloor;}
+            else {
+                Debug.Log("Touched Metal");
+                audioSource.clip = metalFloor;}
+        }
+        
+    }
+
+    private void TurnAroundAudio(){
+
+        //Stops the audio playing and replaces it with
+        // the audio for turning around.
+        audioSource.Stop();
+        if(!isTurnedAround){
+            audioSource.PlayOneShot(TurningBack);
+        } else audioSource.PlayOneShot(TurningForward);
+    }
     #endregion
 }

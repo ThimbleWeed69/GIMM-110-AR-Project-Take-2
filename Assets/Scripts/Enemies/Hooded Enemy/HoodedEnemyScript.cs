@@ -12,6 +12,7 @@ public class HoodedEnemyScript : EnemyClass
 
 
     // Class Variables
+    [SerializeField] PlayerMovement player;
     [SerializeField] Animator animator;
     MonsterKill abilityToKill;
 

@@ -4,9 +4,25 @@ using UnityEngine.SceneManagement;
 
 public class SceneLoader : MonoBehaviour
 {
-    public void LoadFirstLevel()
+    [Header("Scene Settings")]
+    public string sceneToLoad;
+    GameObject[] enemies;
+
+    public void Start()
     {
-        SceneManager.LoadScene("SampleScene");
+        enemies = GameObject.FindGameObjectsWithTag("Enemy");
+
+    }
+
+    public void LoadScene()
+    {
+
+        foreach(GameObject enemy in enemies)
+        {
+            enemy.SetActive(true);
+        }
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(sceneToLoad);
     }
 
     public void QuitGame()
