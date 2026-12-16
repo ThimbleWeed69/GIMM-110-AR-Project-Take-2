@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 3179534657508804240}
   m_Layer: 0
   m_Name: Hide Behind
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -124,6 +124,7 @@ MonoBehaviour:
   isAttacking: 0
   id: {fileID: 5561097754903037386}
   player: {fileID: 0}
+  DeathCanvas: {fileID: 0}
 --- !u!114 &1402773999037076985
 MonoBehaviour:
   m_ObjectHideFlags: 0

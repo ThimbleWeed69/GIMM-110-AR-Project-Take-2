@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 8896139888823974748}
   m_Layer: 0
   m_Name: Hood Enemy
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -243,6 +243,7 @@ MonoBehaviour:
   isAttacking: 0
   id: {fileID: 888214154664840559}
   player: {fileID: 0}
+  DeathCanvas: {fileID: 0}
 --- !u!1 &3485894662815401036
 GameObject:
   m_ObjectHideFlags: 0
