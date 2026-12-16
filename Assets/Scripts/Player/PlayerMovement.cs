@@ -181,7 +181,7 @@ public class PlayerMovement : MonoBehaviour
         Quaternion targetRotation = Quaternion.Euler(0,0,0);
         Quaternion startRotation = flashlight.transform.rotation;
 
-        TurnAroundAudio();
+        //TurnAroundAudio();
 
         float duration = flashlightRaiseDuration;
         float timeElapsed = 0;
@@ -229,9 +229,14 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision){
         // Sets the walking sound to whatever type of floor you're touching
+        Debug.Log("Touched something");
         if(isMoving){
-            if(collision.gameObject.CompareTag("Blood")) audioSource.clip = bloodyFloor;
-            else audioSource.clip = metalFloor;
+            if(collision.gameObject.CompareTag("Blood")) {
+                Debug.Log("Touched Blood");
+                audioSource.clip = bloodyFloor;}
+            else {
+                Debug.Log("Touched Metal");
+                audioSource.clip = metalFloor;}
         }
         
     }

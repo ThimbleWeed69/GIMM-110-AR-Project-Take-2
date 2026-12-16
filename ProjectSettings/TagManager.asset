@@ -6,6 +6,7 @@ TagManager:
   tags:
   - PlayerLight
   - Blood
+  - Enemy
   layers:
   - Default
   - TransparentFX
