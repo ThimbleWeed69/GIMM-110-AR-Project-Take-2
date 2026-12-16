@@ -12,11 +12,12 @@ GameObject:
   - component: {fileID: 4062215909753737106}
   - component: {fileID: 7357289292641694907}
   - component: {fileID: 5347751839311323773}
-  - component: {fileID: 1704013588557674605}
-  - component: {fileID: 225621236180941962}
+  - component: {fileID: 3198819278681822583}
+  - component: {fileID: 7825080872843420038}
+  - component: {fileID: 2865429550580250954}
   m_Layer: 0
   m_Name: Zombie
-  m_TagString: Enemy
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -122,11 +123,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieScript
   speed: 4
-  player: {fileID: 0}
   animator: {fileID: 1551031517748947550}
-  audioSource: {fileID: 225621236180941962}
+  audioSource: {fileID: 2865429550580250954}
   exitSource: {fileID: 0}
---- !u!114 &1704013588557674605
+--- !u!114 &3198819278681822583
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -139,10 +139,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonsterKill
   isAttacking: 0
-  id: {fileID: 5275473588339725331}
   player: {fileID: 0}
-  DeathCanvas: {fileID: 0}
---- !u!82 &225621236180941962
+--- !u!114 &7825080872843420038
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5275473588339725331}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56f11597661cdee4180eadcf5f41267b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MonsterKill
+  isAttacking: 0
+  player: {fileID: 0}
+--- !u!82 &2865429550580250954
 AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -153,9 +165,9 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: e5a7f30275add1a4091a66d708bdf1fa, type: 3}
+  m_Resource: {fileID: 8300000, guid: 9fa0fc8e0874a294b82bcdcdfc7b35fb, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 0.12
+  m_Volume: 0.071
   m_Pitch: 1
   Loop: 0
   Mute: 0

@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 8896139888823974748}
   m_Layer: 0
   m_Name: Hood Enemy
-  m_TagString: Enemy
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -124,7 +124,6 @@ MonoBehaviour:
   distanceFromPlayer: 4
   LeftandRightPosition: 1
   hoodedEnemyMoveSpeed: 5.5
-  player: {fileID: 0}
   animator: {fileID: 312383595728540543}
   audioSource: {fileID: 5392069368826760989}
   exitSource: {fileID: 0}
@@ -140,11 +139,11 @@ AudioSource:
   m_GameObject: {fileID: 888214154664840559}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 7516140874550998162, guid: ff830c82ce4f862438b9efeea267d6b8, type: 2}
+  OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 760970e764cbc7f4481c25677bdab0c6, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.1
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -241,9 +240,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonsterKill
   isAttacking: 0
-  id: {fileID: 888214154664840559}
   player: {fileID: 0}
-  DeathCanvas: {fileID: 0}
 --- !u!1 &3485894662815401036
 GameObject:
   m_ObjectHideFlags: 0

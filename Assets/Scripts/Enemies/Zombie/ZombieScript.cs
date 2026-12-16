@@ -12,6 +12,7 @@ public class ZombieScript : EnemyClass
     [SerializeField] Animator animator;
     MonsterKill abilityToKill;
 
+
     // Sound Variables
     [SerializeField] AudioSource audioSource;
     [SerializeField] AudioSource exitSource;
@@ -28,42 +29,28 @@ public class ZombieScript : EnemyClass
     {
         //Sets abilityToKill to the object's MonsterKill
         abilityToKill = GetComponent<MonsterKill>();
-
     }
 
     // Update is called once per frame
     void Update()
     {
         // If the player eyes are open and the player's eyes are open then set isAttacking to true.
-        isAttacking = (player.transform.position.z < this.transform.position.z)  && (!UnitEyeAPI.IsBlinking());
-        if(isAttacking) Attack();
+        if((player.transform.position.z < this.transform.position.z)  && (!UnitEyeAPI.IsBlinking())) Attack();
         
         // Otherwise set the animation to idle
-        else {
-            animator.SetBool("ZombieIsAttacking", false);
-            // Remove the zombie if it's behind the player
-            CheckGone();
+        else {animator.SetBool("ZombieIsAttacking", false);
+        
+        // Deactivate the Collision Detection
+        abilityToKill.isAttacking = false;
         }
 
-        // Set the killing potential to the attacking variable
-        abilityToKill.isAttacking = isAttacking;
-    
-        //Check if audio should be played
-        AudioCheck();
 
-    }
-
-    // Checks if the monster is gone, and makes him disappear
-    void CheckGone(){
-        if(this.transform.position.z < player.transform.position.z) {
-            //Play the exit sound
-            exitSource.Play();
-            //disappear
-            gameObject.SetActive(false);
-        }
     }
 
     void Attack(){
+
+        // Activate the Collision Detection.
+        abilityToKill.isAttacking = true;
 
         // Move the monster closer to the player.
         this.transform.position = this.transform.position - new Vector3(0, 0, speed * Time.deltaTime);
@@ -72,15 +59,5 @@ public class ZombieScript : EnemyClass
         animator.SetBool("ZombieIsAttacking", true);
         
 
-    }
-
-    private void AudioCheck(){
-
-        //If it's moving it plays the sound. Otherwise, it stops it
-        if(isAttacking){
-            //If the Walking SFX isn't on, it turns it on
-            if(!audioSource.isPlaying) audioSource.Play();
-        } else audioSource.Stop();
-        
     }
 }

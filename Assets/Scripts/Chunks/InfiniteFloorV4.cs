@@ -7,18 +7,17 @@ public class InfiniteFloorV4 : MonoBehaviour
 {
     private int lastChunk = 0; // Keeps track of which chunk should be replaced next.
 
-    public GameObject[] chunkPrefab;
-
+    public GameObject chunkPrefab;
     public Transform player;
+    [SerializeField] Transform chunkParent;
     [SerializeField] GameObject[] enemyPrefabs;
-    public float chunkLength { get; private set; } = 10f; //You will need to drag default floor inside too
-    [SerializeField] Transform chunkParent; //There will be number of floors in inspector put as many as needed
+    public float chunkLength { get; private set; } = 10f;
     public int chunksOnScreen = 10;
 
     private GameObject[] activeChunks;
 
     private float spawnZ; // Keeps track of where the next hallway piece will spawn.
-    private float nextRecycleZ; // Keeps track of when the next chunk should be replaced.
+    private float nextRecycleZ; // Keeps track of when the next chunk should be replaced. chatgpt's
 
     //Enemy spawning variables
     private float baseEnemySpawnChancePercent = 20;
@@ -31,8 +30,6 @@ public class InfiniteFloorV4 : MonoBehaviour
     void Start()
     {
         activeChunks = new GameObject[chunksOnScreen];
-
-        Debug.Log(chunkPrefab);
 
         // Starts spawning hallway pieces behind and in front of the player.
         spawnZ = player.position.z - ((chunksOnScreen - 1) * chunkLength / 2f); // This helps put the player in the middle of the hallway.
@@ -61,11 +58,8 @@ public class InfiniteFloorV4 : MonoBehaviour
 
     GameObject SpawnChunk()
     {
-        // Randomly chooses a hallway prefab from the array.
-        int randomChunk = Random.Range(0, chunkPrefab.Length);
-
-        // Creates the selected hallway chunk.
-        GameObject chunk = Instantiate(chunkPrefab[randomChunk], new Vector3(0f, 1.7f, spawnZ), chunkPrefab[randomChunk].transform.rotation, chunkParent);
+        // Makes a copy of the hallway prefab at the current spawn position. 
+        GameObject chunk = Instantiate(chunkPrefab, new Vector3(0f, 1.7f, spawnZ), chunkPrefab.transform.rotation, chunkParent);
 
         IndividualChunkManager chunkScript = chunk.GetComponent<IndividualChunkManager>();
 
